@@ -1,0 +1,11 @@
+{% extends "core/base.html" %}
+{% block content %}
+<h2>Inbox</h2>
+<ul>
+{% for msg in messages %}
+  <li><strong>{{ msg.sender.username }}</strong>: {{ msg.body|truncatechars:100 }} <small>{{ msg.created_at }}</small></li>
+{% empty %}
+  <li>No messages yet.</li>
+{% endfor %}
+</ul>
+{% endblock %}

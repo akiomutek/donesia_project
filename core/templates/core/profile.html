@@ -1,0 +1,27 @@
+{% extends "core/base.html" %}
+{% block content %}
+<h2>{{ profile_user.profile.display_name }} (@{{ profile_user.username }})</h2>
+{% if profile_user.profile.avatar %}
+  <img src="{{ profile_user.profile.avatar.url }}" style="max-width:150px;">
+{% endif %}
+<p>{{ profile_user.profile.bio }}</p>
+
+{% if user == profile_user %}
+  <h3>Edit profile</h3>
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+  </form>
+{% endif %}
+
+<hr>
+<h3>Posts</h3>
+{% for post in posts %}
+  <div>
+    <small>{{ post.created_at }}</small>
+    <p>{{ post.content }}</p>
+  </div>
+{% empty %}
+ <p>No posts yet.</p>
+{% endfor %}
+{% endblock %}
